@@ -1,7 +1,11 @@
 # omp_allow
 
-**omp_allow** is a simple include for **open.mp** that provides basic and efficient player allowlist functionality. 
-This include enables server developers to implement a simple player verification system in their gamemodes.
+English | [Português (Brasil)](README.pt-BR.md)
+
+[![open.mp](https://img.shields.io/badge/open.mp-✔-green.svg)](https://www.open.mp/)
+[![License](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE)
+
+omp_allow is a simple player allowlist include for open.mp. Add the names you want to let in, then check players when they connect.
 
 ## Installation
 
@@ -13,29 +17,35 @@ This include enables server developers to implement a simple player verification
 #include <omp_allow>
 ```
 
-## Functions
+## Usage
 
-### IsPlayerAllowed
+### Functions
+
+#### IsPlayerAllowed
+
 ```pawn
 bool:IsPlayerAllowed(playerid)
 ```
+
 Returns `true` if the player is allowed, `false` otherwise. Automatically checks if the player is connected.
 
-### AllowPlayer
+#### AllowPlayer
+
 ```pawn
 AllowPlayer(const szName[])
 ```
-Adds a single player to the allowlist. Returns `true` if successful.
 
-### AllowPlayers
+Adds a single player to the allowlist. Returns `1` on success, or `0` if the name is empty, already on the list, or the list is full (it holds up to `MAX_PLAYERS` names). Names are compared case-insensitively.
+
+#### AllowPlayers
+
 ```pawn
 AllowPlayers(const names[][], size = sizeof(names))
 ```
-Helper function to add multiple player names at once. Returns `true` when completed.
 
-## Examples
+Helper function to add multiple player names at once. Returns `1` when done.
 
-### Using the Function
+### Using the function
 
 ```pawn
 public OnGameModeInit()
@@ -60,7 +70,7 @@ public OnPlayerConnect(playerid)
 }
 ```
 
-### Using an Array
+### Using an array
 
 ```pawn
 public OnGameModeInit()
@@ -95,19 +105,16 @@ public OnPlayerConnect(playerid)
 }
 ```
 
-## License
-
-This project is licensed under the Mozilla Public License 2.0 (MPL 2.0). See the [LICENSE](LICENSE) file for details.
-
 ## Contributing
 
-Contributions are welcome! If you have suggestions for improvements or new features, feel free to create a pull request or open an issue. 🤝
+Suggestions and fixes are welcome. Open an issue or a pull request.
 
 ## Credits
 
-Created by [itsneufox](https://github.com/itsneufox)
-
-
-## Acknowledgments
+- Created by [itsneufox](https://github.com/itsneufox)
 - [Dobby](https://github.com/DobbysGamertag) - For providing the idea.
-- The open.mp community for their invaluable resources and support.
+- The open.mp community for their resources and support.
+
+## License
+
+This project is licensed under the Mozilla Public License 2.0. See [LICENSE](LICENSE).
